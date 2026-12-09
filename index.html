@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Explorez un herbier de 380 végétaux d’ornement et ouvrez leurs fiches botaniques.">
+  <title>Herbier des végétaux d’ornement</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="data/plantes.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#collection">Aller à la collection</a>
+  <svg class="symboles" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icone-feuille" viewBox="0 0 24 24"><path d="M5 19C1 12 7 4 20 4c0 12-6 19-13 15M4 21l11-12m-5 5v-4m0 4h5"/></symbol>
+    <symbol id="icone-livre" viewBox="0 0 24 24"><path d="M12 6v14m0-14c-3-3-7-3-10-2v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></symbol>
+    <symbol id="icone-recherche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icone-fermer" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icone-grille" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  </svg>
+  <header class="entete" id="haut">
+    <div class="coque entete-contenu">
+      <a class="signature" href="#haut" aria-label="Herbier, haut de la page">
+        <span class="embleme"><svg><use href="#icone-feuille"></use></svg></span>
+        <span>Herbier<span class="signature-detail">BOTANIQUE</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a class="lien-collection" href="#collection">Collection</a>
+        <a id="lexique" class="bouton bouton-secondaire" target="_blank" rel="noopener" hidden>
+          <svg aria-hidden="true"><use href="#icone-livre"></use></svg> Lexique
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="coque ouverture" aria-labelledby="titre">
+      <div class="hero">
+        <div class="hero-contenu">
+          <p class="surtitre"><span></span>Carnet botanique</p>
+          <h1 id="titre">Herbier <em>des végétaux<br class="brisure"> d’ornement</em></h1>
+          <p class="hero-texte">Des arbres aux plantes aquatiques, explorez la collection et retrouvez la fiche de chaque plante.</p>
+          <a class="bouton bouton-principal" href="#collection"><svg aria-hidden="true"><use href="#icone-grille"></use></svg> Explorer l’herbier</a>
+        </div>
+        <div class="hero-compteurs" aria-label="Contenu de l’herbier">
+          <div><strong id="total-plantes">380</strong><span>Plantes</span></div>
+          <div><strong id="total-categories">10</strong><span>Catégories</span></div>
+          <div><strong id="total-fiches">40</strong><span>Fiches Canva</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="coque collection" id="collection" aria-labelledby="titre-collection">
+      <div class="collection-entete">
+        <h2 id="titre-collection">La collection</h2>
+        <div class="recherche">
+          <svg aria-hidden="true"><use href="#icone-recherche"></use></svg>
+          <label for="recherche" class="lecteur">Rechercher une plante</label>
+          <input id="recherche" type="search" placeholder="Rechercher une plante…" autocomplete="off">
+        </div>
+      </div>
+      <div class="filtres" id="categories" role="group" aria-label="Catégories"></div>
+      <div class="filtres filtres-secondaires" id="sous-categories" role="group" aria-label="Sous-catégories" hidden></div>
+      <div class="resultats-entete">
+        <p id="resultats" role="status" aria-atomic="true"></p>
+        <button id="reinitialiser" type="button" class="bouton-texte" hidden>Effacer les filtres</button>
+      </div>
+      <div id="catalogue"></div>
+      <noscript>Activez JavaScript pour consulter les cartes et leurs fiches Canva.</noscript>
+    </section>
+  </main>
+  <footer class="coque pied"><span>Herbier des végétaux d’ornement</span><a href="credits.html">Crédits photos</a><a href="#haut">Retour en haut</a></footer>
+  <dialog id="detail" aria-labelledby="titre-detail"></dialog>
+
+  <template id="modele-section">
+    <section class="groupe">
+      <header class="groupe-entete">
+        <img class="groupe-image" alt="" width="620" height="250" loading="lazy" decoding="async">
+        <div class="groupe-contenu">
+          <p class="groupe-categorie"></p>
+          <h3></h3>
+          <p class="groupe-info"><span class="groupe-nombre"></span><a target="_blank" rel="noopener">Ouvrir le Canva</a></p>
+        </div>
+      </header>
+      <div class="grille"></div>
+    </section>
+  </template>
+  <template id="modele-carte">
+    <button class="carte inclinaison" type="button">
+      <span class="visuel">
+        <svg class="feuille" aria-hidden="true"><use href="#icone-feuille"></use></svg>
+        <span class="numero"></span>
+      </span>
+      <span class="carte-texte">
+        <span class="nom"></span>
+        <span class="nom-botanique"></span>
+      </span>
+      <span class="bandeau"></span>
+    </button>
+  </template>
+  <template id="modele-detail">
+    <article class="detail inclinaison">
+      <div class="visuel visuel-detail">
+        <svg class="feuille" aria-hidden="true"><use href="#icone-feuille"></use></svg>
+        <span class="numero"></span>
+      </div>
+      <div class="detail-texte">
+        <p class="detail-categorie"></p>
+        <h2 id="titre-detail" class="nom"></h2>
+        <p class="nom-botanique"></p>
+        <p class="detail-note" hidden></p>
+        <p class="detail-famille" hidden></p>
+        <a class="bouton bouton-principal detail-lien" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#icone-livre"></use></svg> Voir la fiche complète</a>
+      </div>
+    </article>
+    <button class="fermer" type="button" aria-label="Fermer la fiche" autofocus><svg aria-hidden="true"><use href="#icone-fermer"></use></svg></button>
+  </template>
+</body>
+</html>
